@@ -4,7 +4,7 @@
 
 [![TryHackMe](https://img.shields.io/badge/TryHackMe-Swoyon-212C42?style=flat&logo=tryhackme)](https://tryhackme.com/p/swoyon)
 [![PortSwigger](https://img.shields.io/badge/PortSwigger-Learner-FF6633?style=flat)](https://portswigger.net/web-security)
-[![Labs](https://img.shields.io/badge/Labs%20completed-35-brightgreen?style=flat)]()
+[![Labs](https://img.shields.io/badge/Labs%20completed-45-brightgreen?style=flat)]()
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat)](./LICENSE)
 
 ---
@@ -13,8 +13,8 @@
 
 | Platform | Completed | In progress | Focus |
 |----------|:---------:|:-----------:|-------|
-| **PortSwigger Web Security Academy** | 30 | 2 | Web app vulnerabilities |
-| **TryHackMe** | 5 | 1 | CTF, Linux, networking |
+| **PortSwigger Web Security Academy** | 40 | 2 | Web app vulnerabilities |
+| **TryHackMe** | 7 | 1 | CTF, Linux, networking |
 | **Custom Tools & Code Review** | 2 | 1 | Python offsec tooling |
 
 ---
@@ -39,19 +39,19 @@ All labs are organised **by vulnerability type**, following the official Academy
 |----------|:------:|:-------:|------|
 | 💉 **SQL Injection** | **6** | 13 | [Browse →](./PortSwigger/SQL-Injection) |
 | 🔐 **Authentication** | **5** | 14 | [Browse →](./PortSwigger/Authentication) |
-| 🧪 **Cross-Site Scripting (XSS)** | **7** | 30 | [Browse →](./PortSwigger/XSS-Cross-Site-Scripting) |
+| 🧪 **Cross-Site Scripting (XSS)** | **9** | 30 | [Browse →](./PortSwigger/XSS-Cross-Site-Scripting) |
 | 🔑 **JWT Attacks** | **5** | 8 | [Browse →](./PortSwigger/JWT-Attacks) |
-| 📤 **File Upload** | 2 | 7 | [Browse →](./PortSwigger/File-Upload) |
+| 📤 **File Upload** | 2 | **7** | [Browse →](./PortSwigger/File-Upload) |
 | 📂 **File Path Traversal** | — | 7 | [Browse →](./PortSwigger/File-Path-Traversal) |
 | 💻 **OS Command Injection** | — | 5 | [Browse →](./PortSwigger/OS-Command-Injection) |
-| 🚪 **Access Control & IDOR** | **6** | 12 | [Browse →](./PortSwigger/Access-Control) |
+| 🚪 **Access Control & IDOR** | **8** | 12 | [Browse →](./PortSwigger/Access-Control) |
 | 🌐 **SSRF** | — | 7 | [Browse →](./PortSwigger/SSRF) |
 | 📄 **XXE** | — | 7 | [Browse →](./PortSwigger/XXE) |
-| 🎭 **CSRF** | — | 9 | [Browse →](./PortSwigger/CSRF) |
+| 🎭 **CSRF** | **1** | 9 | [Browse →](./PortSwigger/CSRF) |
 | 🔎 **Information Disclosure** | — | 5 | [Browse →](./PortSwigger/Information-Disclosure) |
 | 🧩 **Business Logic** | — | 8 | [Browse →](./PortSwigger/Business-Logic) |
 
-> **32 solved · 132 planned.** Each category page lists its labs, payload toolkit, defences, and roadmap — so this table never has to grow.
+> **40 solved · 132 planned.** Each category page lists its labs, payload toolkit, defences, and roadmap — so this table never has to grow.
 
 ### Recently solved
 
@@ -110,9 +110,13 @@ cybersecurity-labs/
 ├── PortSwigger/
 │   ├── README.md                 ← category index + progress bars
 │   ├── SQL-Injection/            ← 6 labs
-│   ├── Authentication/           ← 4 labs
-│   └── XSS-Cross-Site-Scripting/ ← ready for the next lab
-├── TryHackMe/                    ← 5 room write-ups
+│   ├── Authentication/           ← 7 labs
+|   ├── JWT Attacks/              ← 5 labs 
+|   ├── File Upload/              ← 2 labs
+|   ├── Access Control & IDOR/    ← 8 labs
+|   ├── CSRF/                     ← 1 labs    
+│   └── XSS-Cross-Site-Scripting/ ← 9 labs
+├── TryHackMe/                    ← 7 room write-ups
 └── Custom_Tools/                 ← Python offsec tooling + code review
 ```
 
