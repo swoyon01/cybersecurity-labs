@@ -123,7 +123,7 @@ An attacker who can get a victim to open a crafted URL can execute arbitrary Jav
 
 ## 📸 Screenshots
 
-All screenshots live in [`./screenshots`](./screenshots), in the order referenced above:
+All screenshots above:
 
 1. `01-burp-search-reflection-in-script.png` — Burp Repeater showing the search term reflected unescaped inside the inline script
 2. `02-devtools-alert-fired.png` — DevTools showing the injected payload and the fired `alert(1)` dialog
