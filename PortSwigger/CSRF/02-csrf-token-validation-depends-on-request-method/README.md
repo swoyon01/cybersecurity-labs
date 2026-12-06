@@ -1,4 +1,4 @@
-# 🔄 Lab: CSRF Where Token Validation Depends on Request Method
+# 02 Lab: CSRF Where Token Validation Depends on Request Method
 
 > **Lab URL:** [PortSwigger Web Security Academy](https://portswigger.net/web-security/csrf/bypassing-token-validation/lab-token-validation-depends-on-request-method)
 > **Category:** Cross-site request forgery (CSRF)
