@@ -47,7 +47,7 @@ All labs are organised **by vulnerability type**, following the official Academy
 | 🚪 **Access Control & IDOR** | **8** | 12 | [Browse →](./PortSwigger/Access-Control) |
 | 🌐 **SSRF** | — | 7 | [Browse →](./PortSwigger/SSRF) |
 | 📄 **XXE** | — | 7 | [Browse →](./PortSwigger/XXE) |
-| 🎭 **CSRF** | **1** | 9 | [Browse →](./PortSwigger/CSRF) |
+| 🎭 **CSRF** | **3** | 9 | [Browse →](./PortSwigger/CSRF) |
 | 🔎 **Information Disclosure** | — | 5 | [Browse →](./PortSwigger/Information-Disclosure) |
 | 🧩 **Business Logic** | — | 8 | [Browse →](./PortSwigger/Business-Logic) |
 
@@ -114,7 +114,7 @@ cybersecurity-labs/
 |   ├── JWT Attacks/              ← 5 labs 
 |   ├── File Upload/              ← 2 labs
 |   ├── Access Control & IDOR/    ← 8 labs
-|   ├── CSRF/                     ← 1 labs    
+|   ├── CSRF/                     ← 3 labs    
 │   └── XSS-Cross-Site-Scripting/ ← 9 labs
 ├── TryHackMe/                    ← 7 room write-ups
 └── Custom_Tools/                 ← Python offsec tooling + code review
