@@ -1,149 +1,65 @@
-# TryHackMe: Brute It — Write-up
+# 🕵️ TryHackMe
 
-A walkthrough of my experience completing the [Brute It room on TryHackMe](https://tryhackme.com/room/bruteit). This repository documents the steps visible in my screenshots, from web enumeration to gaining root access.
+Every completed room from TryHackMe, organised by security domain.
 
-> **Spoiler warning:** This write-up and its screenshots reveal room findings, credentials, and flags. Try the room yourself first!
->
-> **For educational use only:** These techniques were performed against an authorized TryHackMe lab. Only test systems you own or have explicit permission to assess.
+[![Platform](https://img.shields.io/badge/Platform-TryHackMe-red?style=flat-square&logo=tryhackme)](https://tryhackme.com) [![Rooms solved](https://img.shields.io/badge/Rooms%20solved-7-brightgreen?style=flat-square)]() [![Categories](https://img.shields.io/badge/Categories-3-blue?style=flat-square)]()
 
-## Repository structure
+---
 
-```text
-brute-it-writeup/
-├── 01-reconnaissance/       # Target overview
-├── 02-enumeration/          # Directory and page-source findings
-├── 03-exploitation/         # Admin panel and SSH key
-├── 04-post-exploitation/    # SSH access and user flag
-├── 05-privilege-escalation/ # Sudo finding and root access
-├── 06-flags/                # Links to flag screenshots
-├── screenshots/             # All 18 original screenshots
-├── scripts/                 # Notes about scripts
-├── .gitignore
+## 📊 Progress by category
+
+| # | Category | Solved | Rooms | Coverage | Open |
+|---|---|---|---|---|---|
+| 01 | **Web Exploitation** | 3 | `bolt-room`, `ignite-room`, `hacker-bounty` | ▓▓▓▓▓▓▓▓▓▓ | [Browse →](./bolt-room) |
+| 02 | **Privilege Escalation & CTF** | 3 | `pickle-rick`, `brooklyn-nine-nine`, `vulnversity` | ▓▓▓▓▓▓▓▓▓▓ | [Browse →](./pickle-rick) |
+| 03 | **Password Attacks** | 1 | `brute-it` | ▓▓▓▓▓▓▓▓▓▓ | [Browse →](./brute-it) |
+
+> Categories and groupings are mine, for organizing this repo — they don't map to an official TryHackMe taxonomy the way the PortSwigger table does to the Academy's topic list, so feel free to re-sort rooms as the collection grows.
+
+---
+
+## ✅ Rooms completed
+
+| Room | Category | Notes |
+|---|---|---|
+| [Bolt](./bolt-room) | Web Exploitation | CMS vulnerability exploitation |
+| [Ignite](./ignite-room) | Web Exploitation | Fuel CMS RCE |
+| [Hacker Bounty](./hacker-bounty) | Web Exploitation | Bug bounty style walkthrough |
+| [Pickle Rick](./pickle-rick) | Privilege Escalation & CTF | Web exploitation + privesc, Rick and Morty themed |
+| [Brooklyn Nine-Nine](./brooklyn-nine-nine) | Privilege Escalation & CTF | Commands & methodology |
+| [Vulnversity](./vulnversity) | Privilege Escalation & CTF | Enumeration & privilege escalation |
+| [Brute It](./brute-it) | Password Attacks | Brute-forcing / security assessment |
+
+*(Updated as more rooms are completed.)*
+
+---
+
+## 📂 Repository Structure
+
+Each room has its own folder containing a full writeup — methodology, commands used, and key findings.
+
+```
+TryHackMe/
+├── bolt-room/
+├── brooklyn-nine-nine/
+├── brute-it/
+├── hacker-bounty/
+├── ignite-room/
+├── pickle-rick/
+├── vulnversity/
 └── README.md
 ```
 
-Browse the numbered folders for separate notes on each phase. The full summary is also below.
+---
 
-## Room overview
+## 🎯 About TryHackMe
 
-| Item | Details |
-| --- | --- |
-| Platform | TryHackMe |
-| Room | Brute It |
-| Lab target in screenshots | `10.113.180.38` |
-| Attacking system | Kali Linux |
-| Topics | Directory enumeration, web authentication, SSH keys, password auditing, Linux privilege escalation |
+[TryHackMe](https://tryhackme.com) is a browser-based platform for learning cybersecurity through hands-on, gamified labs — covering networking, web exploitation, privilege escalation, and more, from beginner to advanced levels.
 
-The target IP was specific to my lab session. Replace it with your assigned machine IP when reproducing the steps.
+---
 
-## Tools used
+## ⚠️ Scope & Disclaimer
 
-- **Gobuster** — discover web directories.
-- **Browser developer tools / page source** — inspect the login page.
-- **Hydra** — test credentials against SSH in the lab.
-- **John the Ripper and ssh2john** — audit the encrypted SSH private key's passphrase.
-- **SSH and standard Linux commands** — access and explore the target.
+All writeups in this folder are for TryHackMe's own vulnerable machines and rooms. Nothing here targets real-world systems, and these techniques should only ever be practiced on systems you own or are explicitly authorized to test.
 
-## 1. Web enumeration
-
-The target displayed the Apache2 Ubuntu default page. I used Gobuster with the `common.txt` wordlist to look for additional paths:
-
-```bash
-gobuster dir -u http://10.113.180.38 -w /usr/share/wordlists/dirb/common.txt
-```
-
-The results included `/admin/`, which redirected to an admin login page. Some requests timed out during the scan, so the results should not be treated as necessarily exhaustive.
-
-![Gobuster discovers the admin directory](screenshots/image-6.png)
-
-## 2. Inspect the admin login page
-
-Visiting `/admin/` revealed a login form. An incorrect attempt returned `Username or password invalid`.
-
-![Admin login page](screenshots/image-3.png)
-
-I inspected the page source and found a comment containing a useful clue: the admin username was `admin`. The form used the fields `user` and `pass`.
-
-![Page source reveals the admin username](screenshots/image-5.png)
-
-I also tried a Hydra wordlist attack against the **SSH service** using the username `admin`. The screenshot shows attempts in progress, not a successful SSH login. It does not show how the web admin password was obtained.
-
-![SSH password attempts in progress](screenshots/image-8.png)
-
-The next relevant screenshot shows the authenticated admin panel, which contained a web flag and a link to John's RSA private key. The exact steps used to obtain the web admin credentials were not captured in the supplied screenshots.
-
-![Admin panel with a link to the RSA private key](screenshots/image-9.png)
-
-## 3. Audit the SSH private key
-
-After obtaining the RSA private key, I checked its header and confirmed that it was encrypted. I converted it to a format John the Ripper could process and tested its passphrase against the `rockyou.txt` wordlist:
-
-```bash
-head -n 2 id_rsa
-/usr/share/john/ssh2john.py id_rsa > key.hash
-john key.hash --wordlist=/usr/share/wordlists/rockyou.txt
-```
-
-John recovered the key passphrase in the lab. I then restricted the private key's file permissions:
-
-```bash
-chmod 600 id_rsa
-```
-
-![Auditing the encrypted private key](screenshots/image-11.png)
-
-## 4. SSH access and user flag
-
-I used the private key to connect as `john`, entering the recovered passphrase when prompted:
-
-```bash
-ssh -i id_rsa john@10.113.180.38
-```
-
-After logging in, I found and read `user.txt`:
-
-```bash
-ls
-cat user.txt
-```
-
-![SSH access and the user flag](screenshots/image-14.png)
-
-## 5. Privilege escalation
-
-The sudo privileges shown in the screenshot allowed `john` to run `/bin/cat` as root without a password. I used that permission to read the system's shadow file and inspect the root account's password hash:
-
-```bash
-sudo cat /etc/shadow | grep root
-```
-
-![Sudo privileges and reading the shadow file](screenshots/image-17.png)
-
-The final root screenshot shows a successful switch to the root account using `su root`, followed by reading `root.txt`:
-
-```bash
-su root
-whoami
-cd /root
-cat root.txt
-```
-
-![Root access and root flag](screenshots/image-1.png)
-
-**Note:** The supplied screenshots do not show the intermediate steps used to recover the root password, so I have not reconstructed or assumed them. Add those commands here if you have your notes.
-
-## 6. Room completed
-
-![TryHackMe room completion screen](screenshots/image-2.png)
-
-## Key takeaways
-
-- Directory enumeration can reveal application endpoints not linked from the default page.
-- HTML source comments can unintentionally disclose usernames or other sensitive information.
-- Exposed private keys and weak key passphrases can lead to unauthorized access.
-- Allowing a general-purpose file-reading tool to run as root can expose sensitive files and create a privilege-escalation path.
-- Protect admin authentication, use strong unique credentials and passphrases, restrict sensitive files, and grant only the sudo permissions users need.
-
-## Screenshots
-
-All 18 original screenshots are included in [`screenshots/`](screenshots/). Some are similar or show intermediate steps; the most relevant ones are embedded above. They include challenge spoilers, lab IP addresses, passphrases and password hashes. Review and redact them before publishing if you do not want those details visible.
+> 📝 **Author:** Saber Hasan Swoyon
