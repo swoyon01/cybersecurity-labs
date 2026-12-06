@@ -1,4 +1,4 @@
-# 🧾 Lab: CSRF Where Token Validation Depends on Token Being Present
+# 03 Lab: CSRF Where Token Validation Depends on Token Being Present
 
 > **Lab URL:** [PortSwigger Web Security Academy](https://portswigger.net/web-security/csrf/bypassing-token-validation/lab-token-validation-depends-on-token-being-present)
 > **Category:** Cross-site request forgery (CSRF)
@@ -78,18 +78,11 @@ Your email is: <span id="user-email">test@example.com</span>
 <img width="2559" height="1251" alt="Screenshot_2026-12-06_16_45_12" src="https://github.com/user-attachments/assets/d9322fa2-c638-472a-be11-89871d59a343" />
 
 
-### Step 4: Confirm manually in the browser
-
-Loading **My Account** confirms the same result outside of Burp — the email is `test@example.com` (the lab is still "Not solved" at this point, since this was a manual test, not an attack on a victim).
-
-<img width="2559" height="1251" alt="Screenshot_2026-12-06_16_46_01" src="https://github.com/user-attachments/assets/a3aad491-23af-4ea4-ac22-78c02f1065eb" />
-
-
 ---
 
 ## 🚀 Exploitation
 
-### Step 5: Build and deliver the exploit
+### Step 4: Build and deliver the exploit
 
 Build a CSRF PoC whose form simply never includes a `csrf` field:
 
@@ -101,6 +94,8 @@ Build a CSRF PoC whose form simply never includes a `csrf` field:
     document.forms[0].submit();
 </script>
 ```
+
+<img width="2559" height="1251" alt="Screenshot_2026-12-06_16_47_04" src="https://github.com/user-attachments/assets/d400659c-faf3-4607-9c25-a3c7ae4a8d68" />
 
 Hosting this on the exploit server and delivering it to the victim triggers the email change with no token present at all, and the lab banner flips to **Solved**.
 
@@ -157,8 +152,7 @@ All screenshots:
 1. `01-burp-tampered-token-rejected.png` — a wrong `csrf` value rejected with 400 "Invalid CSRF token"
 2. `02-burp-no-csrf-param-success.png` — a request with no `csrf` parameter at all succeeding with 302
 3. `03-burp-confirm-email-updated.png` — the response confirming the email was updated
-4. `04-my-account-not-solved.png` — My Account confirming the change, lab still Not solved
-5. `05-exploit-server-solved.png` — the exploit server's form with no csrf field, lab marked as solved
+4. `04-exploit-server-solved.png` — the exploit server's form with no csrf field, lab marked as solved
 
 > 📝 **Author:** Saber Hasan Swoyon
 > 📅 **Date solved:** 2026-12-06
