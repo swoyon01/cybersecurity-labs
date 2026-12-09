@@ -13,21 +13,21 @@
 | # | Category | Solved | Planned | Coverage | Open |
 |---|----------|:------:|:-------:|----------|------|
 | 01 | **SQL Injection** | 6 | 13 | `██████░░░░░░` | [Browse →](./SQL-Injection) |
-| 02 | **Authentication** | 4 | 14 | `████░░░░░░░░` | [Browse →](./Authentication) |
-| 03 | **Cross-Site Scripting (XSS)** | 3 | 30 | `█░░░░░░░░░░░` | [Browse →](./XSS-Cross-Site-Scripting) |
-| 04 | **JWT Attacks** | 4 | 8 | `██████░░░░░░░` | [Browse →](./JWT-Attacks) |
+| 02 | **Authentication** | 5 | 14 | `████░░░░░░░░` | [Browse →](./Authentication) |
+| 03 | **Cross-Site Scripting (XSS)** | 9 | 30 | `████░░░░░░░` | [Browse →](./XSS-Cross-Site-Scripting) |
+| 04 | **JWT Attacks** | 5 | 8 | `█████████░░░░` | [Browse →](./JWT-Attacks) |
 | 05 | **File Upload** | 1 | 7 | `█░░░░░░░░░░░░` | [Browse →](./File-Upload) |
 | 06 | **File Path Traversal** | 0 | 7 | `░░░░░░░░░░░░` | [Browse →](./File-Path-Traversal) |
 | 07 | **OS Command Injection** | 0 | 5 | `░░░░░░░░░░░░` | [Browse →](./OS-Command-Injection) |
-| 08 | **Access Control & IDOR** | 0 | 12 | `░░░░░░░░░░░░` | [Browse →](./Access-Control) |
+| 08 | **Access Control & IDOR** | 9 | 12 | `█████████░░░` | [Browse →](./Access-Control) |
 | 09 | **API Testing** | 0 | 5 | `░░░░░░░░░░░░` | [Browse →](./API-Testing) |
 | 10 | **SSRF** | 0 | 7 | `░░░░░░░░░░░░` | [Browse →](./SSRF) |
 | 11 | **XXE** | 0 | 7 | `░░░░░░░░░░░░` | [Browse →](./XXE) |
-| 12 | **CSRF** | 0 | 9 | `░░░░░░░░░░░░` | [Browse →](./CSRF) |
+| 12 | **CSRF** | 0 | 9 | `██████░░░░░░` | [Browse →](./CSRF) |
 | 13 | **Information Disclosure** | 0 | 5 | `░░░░░░░░░░░░` | [Browse →](./Information-Disclosure) |
 | 14 | **Business Logic** | 0 | 8 | `░░░░░░░░░░░░` | [Browse →](./Business-Logic) |
 
-**Total: 10 solved · 132 planned**
+**Total: 40 solved · 132 planned**
 
 ---
 
