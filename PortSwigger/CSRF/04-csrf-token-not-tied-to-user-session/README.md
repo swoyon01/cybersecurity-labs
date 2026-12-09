@@ -1,4 +1,4 @@
-# 🪪 Lab: CSRF Where Token Is Not Tied to User Session
+# 🪪 04 Lab: CSRF Where Token Is Not Tied to User Session
 
 > **Lab URL:** [PortSwigger Web Security Academy](https://portswigger.net/web-security/csrf/bypassing-token-validation/lab-token-not-tied-to-user-session)
 > **Category:** Cross-site request forgery (CSRF)
