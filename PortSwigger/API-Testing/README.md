@@ -11,7 +11,7 @@ This folder holds my write-ups for the PortSwigger API Testing labs. Each write-
 
 | # | Lab | Level | Related topic folder | Status | Write-up |
 |:-:|-----|:-----:|----------------------|:------:|----------|
-| 1 | Exploiting an API endpoint using documentation | Apprentice | [`09-recon`](../../09-recon/) | ⬜ | `labs/portswigger-api-endpoint-documentation.md` |
+| 1 | Exploiting an API endpoint using documentation | Apprentice | [`09-recon`](../../09-recon/) | ✅ | `labs/portswigger-api-endpoint-documentation.md` |
 | 2 | Finding and exploiting an unused API endpoint | Practitioner | [`09-recon`](../../09-recon/) | ⬜ | `labs/portswigger-unused-api-endpoint.md` |
 | 3 | Exploiting a mass assignment vulnerability | Practitioner | [`04-authorization`](../../04-authorization/) | ⬜ | `labs/portswigger-mass-assignment.md` |
 | 4 | Exploiting server-side parameter pollution in a query string | Practitioner | [`05-common-vulnerabilities`](../../05-common-vulnerabilities/) | ⬜ | `labs/portswigger-ssppl-query-string.md` |
