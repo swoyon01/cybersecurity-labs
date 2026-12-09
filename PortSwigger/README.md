@@ -23,7 +23,7 @@
 | 09 | **API Testing** | 0 | 5 | `░░░░░░░░░░░░` | [Browse →](./API-Testing) |
 | 10 | **SSRF** | 0 | 7 | `░░░░░░░░░░░░` | [Browse →](./SSRF) |
 | 11 | **XXE** | 0 | 7 | `░░░░░░░░░░░░` | [Browse →](./XXE) |
-| 12 | **CSRF** | 0 | 9 | `██████░░░░░░` | [Browse →](./CSRF) |
+| 12 | **CSRF** | 5 | 9 | `██████░░░░░░` | [Browse →](./CSRF) |
 | 13 | **Information Disclosure** | 0 | 5 | `░░░░░░░░░░░░` | [Browse →](./Information-Disclosure) |
 | 14 | **Business Logic** | 0 | 8 | `░░░░░░░░░░░░` | [Browse →](./Business-Logic) |
 
