@@ -28,7 +28,8 @@ Open a private/incognito browser window and log in there as a second account. Th
 ```html
 <input required type="hidden" name="csrf" value="Y3wBxymKrVEV8cPlSMvJBI1R05Yrce9s">
 ```
-<img width="2560" height="1252" alt="Screenshot_2026-12-09_15_14_01" src="https://github.com/user-attachments/assets/7448ba59-0c75-4813-a480-f2ed2b5704b8" />
+<img width="2560" height="1252" alt="Screenshot_2026-12-09_15_14_01" src="https://github.com/user-attachments/assets/40bc724d-df2c-47cd-9fce-42a2f5108ad6" />
+
 
 
 ### Step 2: Use that token with a different session's cookie
