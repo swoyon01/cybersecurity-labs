@@ -1,4 +1,4 @@
-# 🛡️ Cybersecurity Labs Portfolio
+œ# 🛡️ Cybersecurity Labs Portfolio
 
 > A structured, reproducible record of hands-on security work — PortSwigger Web Security Academy labs, TryHackMe rooms, and custom security tooling — built on the way to becoming an **Application Security Engineer**.
 
@@ -39,7 +39,7 @@ All labs are organised **by vulnerability type**, following the official Academy
 |----------|:------:|:-------:|------|
 | 💉 **SQL Injection** | **6** | 13 | [Browse →](./PortSwigger/SQL-Injection) |
 | 🔐 **Authentication** | **5** | 14 | [Browse →](./PortSwigger/Authentication) |
-| 🧪 **Cross-Site Scripting (XSS)** | **9** | 30 | [Browse →](./PortSwigger/XSS-Cross-Site-Scripting) |
+| 🧪 **Cross-Site Scripting (XSS)** | **10** | 30 | [Browse →](./PortSwigger/XSS-Cross-Site-Scripting) |
 | 🔑 **JWT Attacks** | **6** | 8 | [Browse →](./PortSwigger/JWT-Attacks) |
 | 📤 **File Upload** | 2 | **7** | [Browse →](./PortSwigger/File-Upload) |
 | 📂 **File Path Traversal** | — | 7 | [Browse →](./PortSwigger/File-Path-Traversal) |
